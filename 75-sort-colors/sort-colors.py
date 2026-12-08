@@ -4,9 +4,11 @@ class Solution(object):
         :type nums: List[int]
         :rtype: None Do not return anything, modify nums in-place instead.
         """
-        n=len(nums)
-        for i in range(n):
-            for j in range(n-1):
-                if nums[j]>=nums[i]:
-                    nums[i],nums[j]=nums[j],nums[i]
-                
+        b=[0]*(max(nums)+1)
+        for i in nums:
+            b[i]+=1
+        k=0
+        for i in range(0,len(b)):
+            for _ in range(b[i]):
+                nums[k]=i
+                k+=1
