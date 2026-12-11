@@ -5,13 +5,18 @@ class Solution(object):
         :type nums2: List[int]
         :rtype: List[int]
         """
-        stack=[]
+        s={}
+        a=[]
+        for i in nums2:
+            while a and a[-1]<i:
+                b=a.pop()
+                s[b]=i
+            a.append(i)
+        print(s)
+        ans=[]
         for i in nums1:
-            ind=nums2.index(i)
-            ng=-1
-            for j in range(ind+1,len(nums2)):
-                if nums2[j]>i:
-                    ng=nums2[j]
-                    break
-            stack.append(ng)
-        return stack
+            if i in s:
+                ans.append(s[i])
+            else:
+                ans.append(-1)
+        return ans
