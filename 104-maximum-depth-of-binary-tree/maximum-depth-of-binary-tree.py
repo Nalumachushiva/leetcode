@@ -12,15 +12,6 @@ class Solution(object):
         """
         if root is None:
             return 0
-        q=deque([root])
-        d=0
-        while q:
-            n=len(q)
-            d+=1
-            for i in range(n):
-                curr=q.popleft()
-                if curr.left:
-                    q.append(curr.left)
-                if curr.right:
-                    q.append(curr.right)
-        return d
+        left=self.maxDepth(root.left)
+        right=self.maxDepth(root.right)
+        return 1+max(left,right)
